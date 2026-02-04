@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活随笔 - echolive</title>
+    <style>
+        /* GitHub Color Variables */
+        :root {
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f6f8fa;
+            --color-text-primary: #24292e;
+            --color-text-secondary: #586069;
+            --color-border: #e1e4e8;
+            --color-accent: #0366d6;
+            --color-accent-hover: #0353a4;
+            --color-success: #28a745;
+            --color-danger: #d73a49;
+            --color-warning: #ffd33d;
+            --color-info: #005cc5;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            --font-size-small: 12px;
+            --font-size-base: 14px;
+            --font-size-large: 16px;
+            --font-size-xl: 20px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 6px;
+            --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base Styles */
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+            background-color: var(--color-bg-secondary);
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        .github-nav {
+            background-color: var(--color-bg-primary);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-sm) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-search {
+            flex: 1;
+            max-width: 360px;
+            margin: 0 var(--spacing-md);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: var(--font-size-base);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-bg-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .nav-link {
+            color: var(--color-text-primary);
+            text-decoration: none;
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            padding: var(--spacing-xs) 0;
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-link.active {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            margin-left: var(--spacing-md);
+        }
+
+        .github-button {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--spacing-xs) var(--spacing-md);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .github-button:hover {
+            background-color: var(--color-bg-secondary);
+            border-color: var(--color-text-secondary);
+        }
+
+        .github-button.primary {
+            background-color: var(--color-accent);
+            color: white;
+            border-color: var(--color-accent);
+        }
+
+        .github-button.primary:hover {
+            background-color: var(--color-accent-hover);
+            border-color: var(--color-accent-hover);
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            margin-left: var(--spacing-md);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .content-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--box-shadow);
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 var(--spacing-sm) 0;
+            color: var(--color-text-primary);
+        }
+
+        .page-description {
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        /* Blog Posts */
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* Cards */
+        .github-card {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .github-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .card-title {
+            font-size: var(--font-size-large);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .card-title a {
+            color: var(--color-text-primary);
+            text-decoration: none;
+        }
+
+        .card-title a:hover {
+            color: var(--color-accent);
+        }
+
+        .card-body {
+            padding: var(--spacing-md);
+        }
+
+        .card-description {
+            color: var(--color-text-secondary);
+            margin: 0 0 var(--spacing-md) 0;
+            line-height: 1.6;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: var(--font-size-small);
+            background-color: var(--color-bg-secondary);
+            border-radius: 10px;
+            color: var(--color-text-secondary);
+        }
+
+        .date-badge {
+            font-size: var(--font-size-small);
+            color: var(--color-text-secondary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-xl);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .empty-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin: 0 0 var(--spacing-md) 0;
+            color: var(--color-text-primary);
+        }
+
+        .empty-description {
+            color: var(--color-text-secondary);
+            margin: 0 0 var(--spacing-lg) 0;
+        }
+
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--box-shadow);
+        }
+
+        .widget-title {
+            font-size: var(--font-size-large);
+            font-weight: 600;
+            margin: 0 0 var(--spacing-md) 0;
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .widget-content {
+            color: var(--color-text-secondary);
+        }
+
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .category-list li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .category-list a {
+            color: var(--color-text-primary);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-list a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-bg-primary);
+            border-top: 1px solid var(--color-border);
+            padding: var(--spacing-lg) 0;
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            text-align: center;
+        }
+
+        .footer-content {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-small);
+        }
+
+        /* Dropdown Menu */
+        .nav-menu {
+            position: relative;
+        }
+
+        .menu-button {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: var(--spacing-xs);
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: var(--spacing-xs) 0;
+            min-width: 160px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+        }
+
+        .menu-button:hover .menu-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--color-text-primary);
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: var(--color-bg-secondary);
+        }
+
+        .menu-icon {
+            margin-right: var(--spacing-sm);
+            font-size: var(--font-size-large);
+        }
+
+        /* Dark Theme Variables */
+        body.dark-theme {
+            --color-bg-primary: #0d1117;
+            --color-bg-secondary: #161b22;
+            --color-text-primary: #f0f6fc;
+            --color-text-secondary: #8b949e;
+            --color-border: #30363d;
+            --color-accent: #58a6ff;
+            --color-accent-hover: #316dca;
+            --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .blog-posts {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                gap: var(--spacing-sm);
+            }
+
+            .nav-search {
+                order: 3;
+                flex: 1 1 100%;
+                margin: 0;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .blog-posts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="github-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">echolive</a>
+            <div class="nav-search">
+                <input type="text" placeholder="搜索文章..." class="search-input">
+            </div>
+            <div class="nav-links">
+                <a href="life.html" class="nav-link active">生活随笔</a>
+                <a href="tech.html" class="nav-link">计算机思考</a>
+                <a href="emotional.html" class="nav-link">emotional</a>
+            </div>
+            <div class="nav-menu">
+                <div class="menu-button">
+                    <button class="github-button" style="border-radius: 50%; width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">☰</button>
+                    <div class="menu-dropdown">
+                        <a href="editor.html" class="menu-item">
+                            <span class="menu-icon">+</span>
+                        </a>
+                        <button id="themeToggle" class="menu-item">
+                            <span class="menu-icon">☽</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">生活随笔</h1>
+                <p class="page-description">记录生活中的点点滴滴，分享日常感悟和见闻</p>
+            </div>
+
+            <!-- Blog Posts -->
+            <div class="blog-posts" id="blogPosts">
+                <!-- 文章将通过JavaScript动态生成 -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <h2 class="empty-title">empty</h2>
+                <p class="empty-description">该分类下还没有文章，快来创作第一篇吧！</p>
+                <a href="editor.html" class="github-button primary">写文章</a>
+            </div>
+            
+            <script>
+                // 从localStorage读取文章
+                function loadArticles() {
+                    // 获取所有文章
+                    let articles = JSON.parse(localStorage.getItem('echolive_articles') || '[]');
+                    
+                    // 过滤出生活随笔分类的文章
+                    let lifeArticles = articles.filter(article => article.category === '生活随笔');
+                    
+                    // 按时间戳排序，最新的在前
+                    lifeArticles.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    
+                    const blogPosts = document.getElementById('blogPosts');
+                    const emptyState = document.getElementById('emptyState');
+                    
+                    // 清空现有内容
+                    blogPosts.innerHTML = '';
+                    
+                    if (lifeArticles.length === 0) {
+                        // 显示空状态
+                        emptyState.style.display = 'block';
+                        blogPosts.style.display = 'none';
+                    } else {
+                        // 显示文章列表
+                        emptyState.style.display = 'none';
+                        blogPosts.style.display = 'grid';
+                        
+                        // 生成文章卡片
+                        lifeArticles.forEach(article => {
+                            const card = document.createElement('div');
+                            card.className = 'github-card';
+                            
+                            // 格式化日期
+                            const date = new Date(article.timestamp);
+                            const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                            
+                            // 生成卡片内容
+                            card.innerHTML = `
+                                <div class="card-header">
+                                    <h3 class="card-title"><a href="#">${article.title}</a></h3>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-description">${article.content.substring(0, 150)}${article.content.length > 150 ? '...' : ''}</p>
+                                    <div class="card-meta">
+                                        <span class="category-badge">${article.category}</span>
+                                        <span class="date-badge">${formattedDate}</span>
+                                    </div>
+                                </div>
+                            `;
+                            
+                            // 添加点击事件，跳转到文章详情页
+                            card.style.cursor = 'pointer';
+                            card.addEventListener('click', function() {
+                                window.location.href = `article.html?id=${article.id}`;
+                            });
+                            
+                            blogPosts.appendChild(card);
+                        });
+                    }
+                }
+                
+                // 主题切换功能
+                function initTheme() {
+                    // 检查本地存储中的主题设置
+                    const savedTheme = localStorage.getItem('echolive_theme');
+                    const isDarkTheme = savedTheme === 'dark';
+                    const themeToggle = document.getElementById('themeToggle');
+                    
+                    // 应用主题
+                    if (isDarkTheme) {
+                        document.body.classList.add('dark-theme');
+                        themeToggle.innerHTML = '<span class="menu-icon">☼</span>';
+                    } else {
+                        document.body.classList.remove('dark-theme');
+                        themeToggle.innerHTML = '<span class="menu-icon">☽</span>';
+                    }
+                }
+                
+                // 切换主题
+                function toggleTheme() {
+                    const isDarkTheme = document.body.classList.contains('dark-theme');
+                    const themeToggle = document.getElementById('themeToggle');
+                    
+                    if (isDarkTheme) {
+                        // 切换到亮色主题
+                        document.body.classList.remove('dark-theme');
+                        themeToggle.innerHTML = '<span class="menu-icon">☽</span>';
+                        localStorage.setItem('echolive_theme', 'light');
+                    } else {
+                        // 切换到暗色主题
+                        document.body.classList.add('dark-theme');
+                        themeToggle.innerHTML = '<span class="menu-icon">☼</span>';
+                        localStorage.setItem('echolive_theme', 'dark');
+                    }
+                }
+                
+                // 页面加载时执行
+                window.onload = function() {
+                    initTheme();
+                    loadArticles();
+                    
+                    // 为主题切换按钮添加点击事件
+                    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+                };
+            </script>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- About Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">关于分类</h3>
+                <div class="widget-content">
+                    <p>生活随笔分类记录了日常生活中的感悟、见闻和经历，分享生活中的美好瞬间和思考。</p>
+                </div>
+            </div>
+
+            <!-- Recent Posts Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">最新文章</h3>
+                <ul class="category-list">
+                    <li>
+                        <a href="#">春日漫步</a>
+                    </li>
+                    <li>
+                        <a href="#">城市的烟火气</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p>&copy; 2026 echolive. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

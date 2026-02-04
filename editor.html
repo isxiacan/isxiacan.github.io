@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编写文章 - echolive</title>
+    <style>
+        /* GitHub Color Variables */
+        :root {
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f6f8fa;
+            --color-text-primary: #24292e;
+            --color-text-secondary: #586069;
+            --color-border: #e1e4e8;
+            --color-accent: #0366d6;
+            --color-accent-hover: #0353a4;
+            --color-success: #28a745;
+            --color-danger: #d73a49;
+            --color-warning: #ffd33d;
+            --color-info: #005cc5;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            --font-size-small: 12px;
+            --font-size-base: 14px;
+            --font-size-large: 16px;
+            --font-size-xl: 20px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 6px;
+            --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base Styles */
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+            background-color: var(--color-bg-secondary);
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        .github-nav {
+            background-color: var(--color-bg-primary);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-sm) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-search {
+            flex: 1;
+            max-width: 360px;
+            margin: 0 var(--spacing-md);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: var(--font-size-base);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-bg-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .nav-link {
+            color: var(--color-text-primary);
+            text-decoration: none;
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            padding: var(--spacing-xs) 0;
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-link.active {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-left: var(--spacing-md);
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            margin-left: var(--spacing-md);
+        }
+
+        /* Buttons */
+        .github-button {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--spacing-xs) var(--spacing-md);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .github-button:hover {
+            background-color: var(--color-bg-secondary);
+            border-color: var(--color-text-secondary);
+        }
+
+        .github-button.primary {
+            background-color: var(--color-accent);
+            color: white;
+            border-color: var(--color-accent);
+        }
+
+        .github-button.primary:hover {
+            background-color: var(--color-accent-hover);
+            border-color: var(--color-accent-hover);
+        }
+
+        .github-button.secondary {
+            background-color: var(--color-bg-secondary);
+        }
+
+        .github-button.secondary:hover {
+            background-color: var(--color-border);
+        }
+
+        /* Editor Container */
+        .editor-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        /* Editor Header */
+        .editor-header {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--box-shadow);
+        }
+
+        .title-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            border: none;
+            outline: none;
+            margin-bottom: var(--spacing-md);
+            background: transparent;
+        }
+
+        .title-input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .meta-info {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .category-select {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: var(--font-size-base);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+        }
+
+        /* Editor Content */
+        .editor-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Editor Panel */
+        .editor-panel {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg-secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-body {
+            flex: 1;
+            padding: 0;
+        }
+
+        /* Markdown Editor */
+        .markdown-editor {
+            width: 100%;
+            height: 100%;
+            min-height: 600px;
+            padding: var(--spacing-md);
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: var(--font-size-base);
+            line-height: 1.5;
+            border: none;
+            outline: none;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        /* Preview Panel */
+        .preview-panel {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-content {
+            flex: 1;
+            padding: var(--spacing-md);
+            overflow-y: auto;
+            min-height: 600px;
+        }
+
+        /* Markdown Preview Styles */
+        .preview-content h1 {
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .preview-content h2 {
+            font-size: 1.5em;
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .preview-content h3 {
+            font-size: 1.25em;
+            margin-top: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .preview-content p {
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .preview-content ul,
+        .preview-content ol {
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+            padding-left: var(--spacing-lg);
+        }
+
+        .preview-content li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .preview-content code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 85%;
+            padding: 0.2em 0.4em;
+            background-color: var(--color-bg-secondary);
+            border-radius: 3px;
+        }
+
+        .preview-content pre {
+            background-color: var(--color-bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+            overflow-x: auto;
+        }
+
+        .preview-content pre code {
+            padding: 0;
+            background-color: transparent;
+        }
+
+        .preview-content blockquote {
+            border-left: 4px solid var(--color-border);
+            padding-left: var(--spacing-md);
+            color: var(--color-text-secondary);
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .preview-content a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        .preview-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Editor Footer */
+        .editor-footer {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--box-shadow);
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-small);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-success);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .editor-content {
+                grid-template-columns: 1fr;
+            }
+
+            .editor-panel,
+            .preview-panel {
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                gap: var(--spacing-sm);
+            }
+
+            .meta-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-sm);
+            }
+
+            .title-input {
+                font-size: var(--font-size-large);
+            }
+
+            .editor-panel,
+            .preview-panel {
+                min-height: 400px;
+            }
+        }
+
+        /* Syntax Help */
+        .syntax-help {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--box-shadow);
+        }
+
+        .syntax-help h3 {
+            font-size: var(--font-size-large);
+            font-weight: 600;
+            margin: 0 0 var(--spacing-md) 0;
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .syntax-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .syntax-item {
+            font-size: var(--font-size-small);
+        }
+
+        .syntax-item code {
+            display: block;
+            padding: var(--spacing-xs);
+            background-color: var(--color-bg-secondary);
+            border-radius: 3px;
+            margin-bottom: var(--spacing-xs);
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        }
+
+        .syntax-item .description {
+            color: var(--color-text-secondary);
+        }
+
+        /* Dropdown Menu */
+        .nav-menu {
+            position: relative;
+        }
+
+        .menu-button {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: var(--spacing-xs);
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: var(--spacing-xs) 0;
+            min-width: 160px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+        }
+
+        .menu-button:hover .menu-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--color-text-primary);
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: var(--color-bg-secondary);
+        }
+
+        .menu-icon {
+            margin-right: var(--spacing-sm);
+            font-size: var(--font-size-large);
+        }
+
+        /* Dark Theme Variables */
+        body.dark-theme {
+            --color-bg-primary: #0d1117;
+            --color-bg-secondary: #161b22;
+            --color-text-primary: #f0f6fc;
+            --color-text-secondary: #8b949e;
+            --color-border: #30363d;
+            --color-accent: #58a6ff;
+            --color-accent-hover: #316dca;
+            --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="github-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">echolive</a>
+            <div class="nav-search">
+                <input type="text" placeholder="搜索文章..." class="search-input">
+            </div>
+            <div class="nav-links">
+                <a href="life.html" class="nav-link">生活随笔</a>
+                <a href="tech.html" class="nav-link">计算机思考</a>
+                <a href="emotional.html" class="nav-link">emotional</a>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="github-button secondary">
+                    <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" style="margin-right: 6px;">
+                        <path fill-rule="evenodd" d="M7.78 12.53a.75.75 0 01-1.06 0L1.47 8.28a.75.75 0 010-1.06l5.25-5.25a.75.75 0 011.06 1.06L3.31 7.5l4.47 4.47a.75.75 0 010 1.06z"></path>
+                    </svg>
+                    返回
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="menu-button">
+                    <button class="github-button" style="border-radius: 50%; width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">☰</button>
+                    <div class="menu-dropdown">
+                        <a href="editor.html" class="menu-item">
+                            <span class="menu-icon">+</span>
+                        </a>
+                        <button id="themeToggle" class="menu-item">
+                            <span class="menu-icon">☽</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Editor Container -->
+    <div class="editor-container">
+        <!-- Syntax Help -->
+        <div class="syntax-help">
+            <h3>Markdown 语法提示</h3>
+            <div class="syntax-examples">
+                <div class="syntax-item">
+                    <code># 标题 1</code>
+                    <div class="description">一级标题</div>
+                </div>
+                <div class="syntax-item">
+                    <code>## 标题 2</code>
+                    <div class="description">二级标题</div>
+                </div>
+                <div class="syntax-item">
+                    <code>**粗体**</code>
+                    <div class="description">粗体文本</div>
+                </div>
+                <div class="syntax-item">
+                    <code>*斜体*</code>
+                    <div class="description">斜体文本</div>
+                </div>
+                <div class="syntax-item">
+                    <code>- 列表项</code>
+                    <div class="description">无序列表</div>
+                </div>
+                <div class="syntax-item">
+                    <code>1. 列表项</code>
+                    <div class="description">有序列表</div>
+                </div>
+                <div class="syntax-item">
+                    <code>```代码```</code>
+                    <div class="description">代码块</div>
+                </div>
+                <div class="syntax-item">
+                    <code>[链接](URL)</code>
+                    <div class="description">超链接</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Header -->
+        <div class="editor-header">
+            <input type="text" class="title-input" placeholder="输入文章标题..." id="titleInput">
+            <div class="meta-info">
+                <div>
+                    <label for="categorySelect" style="margin-right: var(--spacing-sm); font-weight: 500;">分类：</label>
+                    <select id="categorySelect" class="category-select">
+                        <option value="生活随笔">生活随笔</option>
+                        <option value="计算机思考">计算机思考</option>
+                        <option value="emotional">emotional</option>
+                    </select>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>已自动保存</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Content -->
+        <div class="editor-content">
+            <!-- Editor Panel -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span>编辑</span>
+                    <span style="font-size: var(--font-size-small); color: var(--color-text-secondary);">Markdown</span>
+                </div>
+                <div class="panel-body">
+                    <textarea class="markdown-editor" id="markdownEditor" placeholder="开始编写你的文章...
+
+支持 Markdown 语法，例如：
+
+# 标题
+## 副标题
+
+**粗体文本** 和 *斜体文本*
+
+- 无序列表项
+1. 有序列表项
+
+```
+代码块
+```
+
+[链接](https://example.com)
+
+> 引用文本
+
+![图片描述](图片URL)"></textarea>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+                <div class="panel-header">
+                    <span>预览</span>
+                    <button class="github-button secondary" style="font-size: var(--font-size-small); padding: 2px 8px;">刷新</button>
+                </div>
+                <div class="panel-body">
+                    <div class="preview-content" id="previewContent">
+                        <h1>预览区域</h1>
+                        <p>编辑左侧的 Markdown 内容，这里会实时显示预览效果。</p>
+                        <p>支持的语法包括：</p>
+                        <ul>
+                            <li>标题（#、##、###）</li>
+                            <li>粗体（**文本**）和斜体（*文本*）</li>
+                            <li>列表（有序和无序）</li>
+                            <li>代码块（```代码```）</li>
+                            <li>超链接（[链接文本](URL)）</li>
+                            <li>引用（> 文本）</li>
+                            <li>图片（![描述](URL)）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Footer -->
+        <div class="editor-footer">
+            <div class="status-indicator">
+                <span>上次保存：刚刚</span>
+            </div>
+            <div class="footer-actions">
+                <button class="github-button secondary" onclick="clearEditor()">清空</button>
+                <button class="github-button secondary" onclick="previewArticle()">预览文章</button>
+                <button class="github-button primary" onclick="saveArticle()">发布文章</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const markdownEditor = document.getElementById('markdownEditor');
+        const previewContent = document.getElementById('previewContent');
+        const titleInput = document.getElementById('titleInput');
+        const categorySelect = document.getElementById('categorySelect');
+
+        // 从URL获取文章ID
+        function getArticleId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+        
+        // 初始化编辑器
+        function initEditor() {
+            // 检查是否有文章ID参数
+            const articleId = getArticleId();
+            
+            if (articleId) {
+                // 加载指定ID的文章
+                loadArticleById(articleId);
+            } else {
+                // 设置默认值
+                titleInput.value = '';
+                categorySelect.value = '生活随笔';
+                markdownEditor.value = '';
+            }
+            
+            // 绑定事件
+            markdownEditor.addEventListener('input', updatePreview);
+            titleInput.addEventListener('input', updatePreview);
+        }
+        
+        // 根据ID加载文章
+        function loadArticleById(articleId) {
+            // 从localStorage读取文章
+            let articles = JSON.parse(localStorage.getItem('echolive_articles') || '[]');
+            
+            // 查找对应ID的文章
+            const article = articles.find(article => article.id === articleId);
+            
+            if (article) {
+                // 填充编辑器
+                titleInput.value = article.title;
+                categorySelect.value = article.category;
+                markdownEditor.value = article.content;
+                
+                // 更新预览
+                updatePreview();
+            }
+        }
+        
+        // 获取当前时间的格式化字符串
+        function getCurrentFormattedTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            return `${year}.${month}.${day}.${hours}:${minutes}:${seconds}`;
+        }
+        
+        // 自动保存
+        function autoSave() {
+            const title = titleInput.value;
+            const category = categorySelect.value;
+            const content = markdownEditor.value;
+            
+            // 只有当有内容时才保存
+            if (title || content) {
+                // 创建文章对象
+                const article = {
+                    id: Date.now().toString(),
+                    title,
+                    category,
+                    content,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // 保存到localStorage（临时保存）
+                localStorage.setItem('echolive_draft', JSON.stringify(article));
+                
+                // 更新保存时间显示
+                const statusIndicator = document.querySelector('.editor-footer .status-indicator span');
+                if (statusIndicator) {
+                    statusIndicator.textContent = getCurrentFormattedTime();
+                }
+            }
+        }
+        
+        // 真正的自动保存文章功能
+        function autoSaveArticle() {
+            const title = titleInput.value;
+            const category = categorySelect.value;
+            const content = markdownEditor.value;
+            
+            // 只有当有内容时才保存
+            if (title && content) {
+                // 创建文章对象
+                const article = {
+                    id: Date.now().toString(),
+                    title,
+                    category,
+                    content,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // 从localStorage获取现有文章
+                let articles = JSON.parse(localStorage.getItem('echolive_articles') || '[]');
+                
+                // 检查是否已经存在相同标题的文章
+                const existingIndex = articles.findIndex(a => a.title === title);
+                
+                if (existingIndex >= 0) {
+                    // 更新现有文章
+                    articles[existingIndex] = article;
+                } else {
+                    // 添加新文章
+                    articles.push(article);
+                }
+                
+                // 保存回localStorage
+                localStorage.setItem('echolive_articles', JSON.stringify(articles));
+                
+                // 更新保存时间显示
+                const statusIndicator = document.querySelector('.editor-footer .status-indicator span');
+                if (statusIndicator) {
+                    statusIndicator.textContent = getCurrentFormattedTime();
+                }
+            }
+        }
+
+        // 更新预览
+        function updatePreview() {
+            const markdown = markdownEditor.value;
+            const title = titleInput.value;
+            
+            // 简单的Markdown解析
+            let html = '';
+            
+            // 添加标题
+            if (title) {
+                html += `<h1>${title}</h1>`;
+            }
+            
+            // 解析Markdown
+            html += parseMarkdown(markdown);
+            
+            // 更新预览内容
+            previewContent.innerHTML = html;
+        }
+
+        // 简单的Markdown解析器
+        function parseMarkdown(markdown) {
+            // 先处理无序列表，使用临时标记
+            let processed = markdown
+                // 标题
+                .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                // 粗体和斜体
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                // 代码块
+                .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                // 行内代码
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                // 链接
+                .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
+                // 引用
+                .replace(/^> (.*$)/gm, '<blockquote>$1</blockquote>')
+                // 图片
+                .replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" style="max-width: 100%;">');
+            
+            // 处理无序列表
+            processed = processed.replace(/(^- .*$\n?)+/gm, function(match) {
+                const listItems = match.replace(/^- (.*$)/gm, '<li>$1</li>');
+                return '<ul>' + listItems + '</ul>';
+            });
+            
+            // 处理有序列表
+            processed = processed.replace(/(^\d+\. .*$\n?)+/gm, function(match) {
+                const listItems = match.replace(/^\d+\. (.*$)/gm, '<li>$1</li>');
+                return '<ol>' + listItems + '</ol>';
+            });
+            
+            // 处理段落
+            processed = processed.replace(/^(?!<h[1-6]>)(?!<li>)(?!<ul>)(?!<ol>)(?!<blockquote>)(?!<pre>)(.*$)/gm, '<p>$1</p>');
+            
+            // 清理空段落
+            processed = processed.replace(/<p><\/p>/g, '');
+            
+            return processed;
+        }
+
+        // 保存文章
+        function saveArticle() {
+            const title = titleInput.value;
+            const category = categorySelect.value;
+            const content = markdownEditor.value;
+            
+            if (!title) {
+                alert('请输入文章标题');
+                return;
+            }
+            
+            if (!content) {
+                alert('请输入文章内容');
+                return;
+            }
+            
+            // 检查是否有文章ID参数（编辑模式）
+            const articleId = getArticleId();
+            
+            // 从localStorage获取现有文章
+            let articles = JSON.parse(localStorage.getItem('echolive_articles') || '[]');
+            
+            let article;
+            
+            if (articleId) {
+                // 编辑现有文章
+                const existingIndex = articles.findIndex(a => a.id === articleId);
+                if (existingIndex >= 0) {
+                    // 更新现有文章
+                    article = {
+                        id: articleId,
+                        title,
+                        category,
+                        content,
+                        timestamp: new Date().toISOString()
+                    };
+                    articles[existingIndex] = article;
+                } else {
+                    // 创建新文章
+                    article = {
+                        id: Date.now().toString(),
+                        title,
+                        category,
+                        content,
+                        timestamp: new Date().toISOString()
+                    };
+                    articles.push(article);
+                }
+            } else {
+                // 创建新文章
+                article = {
+                    id: Date.now().toString(),
+                    title,
+                    category,
+                    content,
+                    timestamp: new Date().toISOString()
+                };
+                articles.push(article);
+            }
+            
+            // 保存回localStorage
+            localStorage.setItem('echolive_articles', JSON.stringify(articles));
+            
+            console.log('保存文章:', article);
+            console.log('所有文章:', articles);
+            
+            // 显示保存成功提示
+            alert('文章保存成功！');
+            
+            // 跳转到对应分类页面
+            if (category === '生活随笔') {
+                window.location.href = 'life.html';
+            } else if (category === '计算机思考') {
+                window.location.href = 'tech.html';
+            } else if (category === 'emotional') {
+                window.location.href = 'emotional.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // 清空编辑器
+        function clearEditor() {
+            if (confirm('确定要清空所有内容吗？')) {
+                titleInput.value = '';
+                categorySelect.value = '生活随笔';
+                markdownEditor.value = '';
+                updatePreview();
+            }
+        }
+
+        // 预览文章
+        function previewArticle() {
+            updatePreview();
+            alert('预览已更新');
+        }
+
+        // 主题切换功能
+        function initTheme() {
+            // 检查本地存储中的主题设置
+            const savedTheme = localStorage.getItem('echolive_theme');
+            const isDarkTheme = savedTheme === 'dark';
+            const themeToggle = document.getElementById('themeToggle');
+            
+            // 应用主题
+            if (isDarkTheme) {
+                document.body.classList.add('dark-theme');
+                themeToggle.innerHTML = '<span class="menu-icon">☼</span>';
+            } else {
+                document.body.classList.remove('dark-theme');
+                themeToggle.innerHTML = '<span class="menu-icon">☽</span>';
+            }
+        }
+        
+        // 切换主题
+        function toggleTheme() {
+            const isDarkTheme = document.body.classList.contains('dark-theme');
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (isDarkTheme) {
+                // 切换到亮色主题
+                document.body.classList.remove('dark-theme');
+                themeToggle.innerHTML = '<span class="menu-icon">☽</span>';
+                localStorage.setItem('echolive_theme', 'light');
+            } else {
+                // 切换到暗色主题
+                document.body.classList.add('dark-theme');
+                themeToggle.innerHTML = '<span class="menu-icon">☼</span>';
+                localStorage.setItem('echolive_theme', 'dark');
+            }
+        }
+        
+        // 初始化
+        initEditor();
+        initTheme();
+        
+        // 初始化保存时间显示
+        const statusIndicator = document.querySelector('.editor-footer .status-indicator span');
+        if (statusIndicator) {
+            statusIndicator.textContent = getCurrentFormattedTime();
+        }
+        
+        // 设置自动保存，每5秒执行一次真正的文章保存
+        setInterval(autoSaveArticle, 5000);
+        
+        // 为主题切换按钮添加点击事件
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    </script>
+</body>
+</html>
